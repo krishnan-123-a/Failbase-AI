@@ -63,4 +63,5 @@ export const api = {
     const q = params ? "?" + new URLSearchParams(params).toString() : "";
     return request(`/public/failures${q}`);
   },
+  getPublicTeams: () => request("/public/teams"),
 };

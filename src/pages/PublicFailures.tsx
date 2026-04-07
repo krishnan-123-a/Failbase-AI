@@ -11,18 +11,25 @@ import { AlertTriangle, Search, Globe } from "lucide-react";
 
 export default function PublicFailures() {
   const [failures, setFailures] = useState<any[]>([]);
+  const [teams, setTeams] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [severity, setSeverity] = useState("all");
   const [status, setStatus] = useState("all");
+  const [teamId, setTeamId] = useState("all");
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [pages, setPages] = useState(1);
 
+  // load teams once
+  useEffect(() => {
+    api.getPublicTeams().then(setTeams).catch(console.error);
+  }, []);
+
   useEffect(() => {
     load();
-  }, [search, category, severity, status, page]);
+  }, [search, category, severity, status, teamId, page]);
 
   const load = async () => {
     setLoading(true);
@@ -32,6 +39,7 @@ export default function PublicFailures() {
       if (category !== "all") params.category = category;
       if (severity !== "all") params.severity = severity;
       if (status !== "all") params.status = status;
+      if (teamId !== "all") params.teamId = teamId;
       const res = await api.getPublicFailures(params);
       setFailures(res.failures);
       setTotal(res.total);
@@ -54,14 +62,11 @@ export default function PublicFailures() {
             </div>
             <span className="font-bold text-gradient hidden sm:inline">FailBase AI</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <Link to="/auth"><Button size="sm" variant="outline">Sign In</Button></Link>
-          </div>
+          <Link to="/auth"><Button size="sm" variant="outline">Sign In</Button></Link>
         </div>
       </header>
 
       <main className="container py-8 space-y-6">
-        {/* Title */}
         <div className="flex items-center gap-3">
           <Globe className="h-6 w-6 text-primary" />
           <div>
@@ -71,11 +76,21 @@ export default function PublicFailures() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
+        <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
+          <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input placeholder="Search failures..." value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} className="pl-9" />
           </div>
+
+          {/* Team filter */}
+          <Select value={teamId} onValueChange={(v) => { setTeamId(v); setPage(1); }}>
+            <SelectTrigger className="w-[160px]"><SelectValue placeholder="All Teams" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Teams</SelectItem>
+              {teams.map(t => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}
+            </SelectContent>
+          </Select>
+
           <Select value={category} onValueChange={(v) => { setCategory(v); setPage(1); }}>
             <SelectTrigger className="w-[150px]"><SelectValue placeholder="Category" /></SelectTrigger>
             <SelectContent>
@@ -83,6 +98,7 @@ export default function PublicFailures() {
               {["API", "Database", "Frontend", "Deployment", "Infra", "Third-party"].map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
             </SelectContent>
           </Select>
+
           <Select value={severity} onValueChange={(v) => { setSeverity(v); setPage(1); }}>
             <SelectTrigger className="w-[140px]"><SelectValue placeholder="Severity" /></SelectTrigger>
             <SelectContent>
@@ -90,6 +106,7 @@ export default function PublicFailures() {
               {["Critical", "High", "Medium", "Low"].map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
             </SelectContent>
           </Select>
+
           <Select value={status} onValueChange={(v) => { setStatus(v); setPage(1); }}>
             <SelectTrigger className="w-[130px]"><SelectValue placeholder="Status" /></SelectTrigger>
             <SelectContent>
@@ -113,7 +130,7 @@ export default function PublicFailures() {
         ) : (
           <div className="space-y-2">
             {failures.map((f) => (
-              <Link key={f._id || f.id} to={`/teams/${f.team_id?._id || f.team_id}/failures/${f._id || f.id}`}>
+              <Link key={f._id || f.id} to={`/teams/${f.team_id}/failures/${f._id || f.id}`}>
                 <Card className="hover:border-primary/50 transition-colors cursor-pointer">
                   <CardContent className="flex items-center justify-between p-4">
                     <div className="flex items-center gap-3 min-w-0">

@@ -14,7 +14,7 @@ app.use("/api/teams/:teamId/failures", require("./routes/failures"));
 app.use("/api/chat", require("./routes/chat"));
 app.use("/api/public", require("./routes/public"));
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4001;
 const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/failbase";
 
 mongoose.connect(MONGO_URI)
