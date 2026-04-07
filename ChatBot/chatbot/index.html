@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Thala AI</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <button class="new-chat-btn" id="newChatBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+    </div>
+    <div class="sidebar-history" id="chatHistory"></div>
+    <div class="sidebar-bottom">
+      <div class="model-badge">⚡ GPT OSS 120B</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <span class="topbar-title">Thala AI</span>
+      <span id="wakeStatus" class="wake-status">🎤 Say "Hey Thala"</span>
+    </header>
+
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-logo">✦</div>
+        <h1>How can I help you today?</h1>
+        <div class="suggestions">
+          <button class="suggestion" data-text="Explain quantum computing in simple terms">Explain quantum computing</button>
+          <button class="suggestion" data-text="Write a Python function to reverse a string">Write a Python function</button>
+          <button class="suggestion" data-text="What are the best practices for REST APIs?">REST API best practices</button>
+          <button class="suggestion" data-text="Give me 5 ideas for a mobile app">Mobile app ideas</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-wrapper">
+      <div class="input-box">
+        <textarea id="userInput" placeholder="Message Thala AI..." rows="1"></textarea>
+        <div class="input-actions">
+          <button id="micBtn" class="icon-btn mic-btn" aria-label="Voice input">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4zm-1 17.93V21H9v2h6v-2h-2v-2.07A8 8 0 0 0 20 11h-2a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.93z"/></svg>
+          </button>
+          <button id="sendBtn" class="icon-btn send-btn" aria-label="Send">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="disclaimer">Thala AI can make mistakes. Verify important info.</p>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
